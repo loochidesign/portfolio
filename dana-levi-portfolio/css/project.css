@@ -1,0 +1,139 @@
+/* ══════════════════════════════════
+   PROJECT.CSS — Single project page
+   ══════════════════════════════════ */
+
+#page-project {
+  padding-top: var(--nav-h);
+}
+
+/* ── HERO IMAGE ── */
+.proj-hero {
+  position: relative;
+  height: 75vh;
+  overflow: hidden;
+  background: var(--cream2);
+}
+.proj-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ── CONTENT WRAPPER ── */
+.proj-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(50px, 6vw, 80px) var(--page-pad);
+}
+
+/* ── HEADER: TITLE + META ── */
+.proj-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 60px;
+  align-items: start;
+  margin-bottom: 52px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--cream3);
+}
+
+.proj-cat-label {
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.proj-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+/* Meta sidebar */
+.proj-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 200px;
+}
+.proj-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pm-label {
+  font-size: .65rem;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.pm-val {
+  font-size: .9rem;
+  font-weight: 300;
+  color: var(--ink2);
+}
+
+/* ── DESCRIPTION ── */
+.proj-description {
+  font-size: 1.08rem;
+  font-weight: 300;
+  color: var(--ink2);
+  max-width: 640px;
+  line-height: 1.9;
+  margin-bottom: 60px;
+}
+
+/* ── GALLERY ── */
+.proj-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+.gal-item {
+  overflow: hidden;
+  background: var(--cream2);
+  aspect-ratio: 4/3;
+}
+.gal-item.wide {
+  grid-column: span 2;
+  aspect-ratio: 16/7;
+}
+.gal-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease-smooth);
+}
+.gal-item:hover img { transform: scale(1.03); }
+
+/* ── BOTTOM ACTIONS ── */
+.proj-actions {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all .3s;
+}
+.btn-gold:hover { background: var(--gold2); transform: translateY(-1px); }

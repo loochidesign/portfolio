@@ -1,0 +1,107 @@
+/* ════════════════════════════════════
+   PORTFOLIO.CSS — Portfolio grid page
+   ════════════════════════════════════ */
+
+#portfolio-page {
+  padding: var(--section-pad) var(--page-pad);
+  padding-top: calc(var(--nav-h) + var(--section-pad));
+  min-height: 80vh;
+}
+
+/* ── FILTERS ── */
+.portfolio-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 52px;
+}
+
+.filter-btn {
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border: 1px solid var(--cream3);
+  color: var(--ink3);
+  background: transparent;
+  cursor: pointer;
+  transition: all .25s;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+/* ── PORTFOLIO GRID ── */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+/* Alternating aspect ratios for visual rhythm */
+.p-item:nth-child(4n+1) { aspect-ratio: 3/4; }
+.p-item:nth-child(4n+2) { aspect-ratio: 1; }
+.p-item:nth-child(4n+3) { aspect-ratio: 4/3; }
+.p-item:nth-child(4n)   { aspect-ratio: 1; }
+
+.p-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--cream2);
+}
+
+.p-item .cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s var(--ease-smooth);
+}
+.p-item:hover .cover { transform: scale(1.06); }
+
+.p-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,25,22,.8) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+.p-item:hover .p-overlay { opacity: 1; }
+
+.p-cat {
+  font-size: .62rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold2);
+  margin-bottom: 4px;
+}
+.p-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+/* Hidden state for filter */
+.p-item.hidden {
+  display: none;
+}
+
+/* Fade-in animation when filtering */
+.p-item.show {
+  animation: fadeIn .4s var(--ease-smooth) forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
